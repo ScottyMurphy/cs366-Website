@@ -1,0 +1,163 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart | Tackle Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="cart-view">
+  <header class="site-header">
+    <div class="hot-deals-banner" id="hot-deals-banner">
+      <a href="/#hot-deal">Shop Hot Deals</a>
+      <button type="button" aria-label="Dismiss Hot Deals banner" hidden>×</button>
+    </div>
+    <div class="utility-bar">
+      <nav class="wrap utility-links" aria-label="Store services">
+        <a href="/404.html">Store Finder</a>
+        <a href="/404.html">Shipping Info</a>
+        <a href="/404.html">Outdoor Tips</a>
+        <a href="/404.html">Gift Cards</a>
+      </nav>
+    </div>
+    <div class="wrap mast">
+      <a class="brand" href="/" aria-label="Cabela's home">
+        <img src="/images/Cab-Color.jpg" width="3000" height="3000" alt="Cabela's">
+      </a>
+      <form class="store-search" action="/404.html" method="get" role="search">
+        <button type="submit" aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
+        <input type="search" name="q" aria-label="Search the store" placeholder="What are you looking for?">
+      </form>
+      <div class="mast-actions">
+        <a class="account-link" href="/404.html" aria-label="Account"><span class="profile-icon" aria-hidden="true"></span></a>
+        <a class="cart-link" href="/cart.html" aria-current="page">Cart <span data-cart-count>0</span></a>
+      </div>
+    </div>
+    <nav class="department-bar" aria-label="Departments">
+      <div class="wrap departments">
+        <a class="nav-link" href="/404.html">Fishing</a>
+        <a class="nav-link" href="/404.html">Boating</a>
+        <a class="nav-link" href="/404.html">Camping</a>
+        <a class="nav-link" href="/404.html">Hunting</a>
+        <a class="nav-link" href="/404.html">Outdoor Gear</a>
+        <a class="nav-link" href="/404.html">Clothing</a>
+        <a class="nav-link" href="/404.html">Footwear</a>
+        <a class="nav-link sale-link" href="/404.html">Hot Deals</a>
+      </div>
+    </nav>
+  </header>
+  <main class="page cart-page">
+    <header class="cart-heading">
+      <div class="wrap">
+        <h1>Your Cart</h1>
+        <p><span data-fulfillment-label>Shipping</span> <span aria-hidden="true">·</span> <span id="cart-item-count">0 items</span></p>
+        <section class="rewards-banner" id="rewards-banner" aria-labelledby="rewards-heading" hidden>
+          <div class="rewards-card" aria-hidden="true">
+            <span>Tackle Shop</span>
+            <strong>Rewards</strong>
+          </div>
+          <div class="rewards-intro">
+            <h2 id="rewards-heading">$25 in Rewards Points</h2>
+            <p>Rewards offer</p>
+          </div>
+          <dl class="rewards-breakdown">
+            <div><dt>Product subtotal</dt><dd id="rewards-subtotal">$32.00</dd></div>
+            <div class="rewards-credit"><dt>Example points credit</dt><dd id="rewards-credit">−$25.00</dd></div>
+            <div class="rewards-after"><dt>Subtotal after points</dt><dd id="rewards-after">$7.00</dd></div>
+          </dl>
+        </section>
+      </div>
+    </header>
+    <p class="sr-only" id="cart-status" role="status"></p>
+    <div class="wrap cart-content">
+      <div class="cart-layout" id="cart-items" hidden>
+        <div class="cart-main">
+          <section class="panel shipping-panel" aria-labelledby="shipping-heading">
+            <h2 class="panel-heading" id="shipping-heading"><span data-fulfillment-label>Shipping</span> <span class="panel-count">(<span data-cart-count>0</span>)</span></h2>
+            <div class="line-item">
+              <img id="cart-photo" src="images/threadfinshad-main.jpg" width="800" height="500" alt="Chad Shad swimbait in Threadfin Shad">
+              <div>
+                <span class="deal">Hot Deal</span>
+                <h3 id="cart-name">Spro KGB Chad Shad Swimbait - 7-1/8" - Threadfin Shad</h3>
+                <p class="fine-print">$32.00 each</p>
+                <div class="item-actions">
+                  <div class="quantity-stepper">
+                    <button type="button" id="decrease-quantity" aria-label="Decrease quantity">−</button>
+                    <select id="quantity" aria-label="Quantity">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                    </select>
+                    <button type="button" id="increase-quantity" aria-label="Increase quantity">+</button>
+                  </div>
+                  <strong id="line-total">$32.00</strong>
+                  <button class="text-button" type="button" id="remove">Remove</button>
+                </div>
+              </div>
+              <fieldset class="fulfillment" id="fulfillment">
+                <legend>Delivery method</legend>
+                <label class="fulfillment-option">
+                  <input type="radio" name="fulfillment" value="pickup" aria-describedby="pickup-description">
+                  <span><strong>Pickup</strong><small id="pickup-description">Pick up at a store.</small></span>
+                </label>
+                <label class="fulfillment-option">
+                  <input type="radio" name="fulfillment" value="shipping" aria-describedby="shipping-description" checked>
+                  <span><strong>Shipping</strong><small id="shipping-description">Deliver to your address.</small></span>
+                </label>
+              </fieldset>
+            </div>
+          </section>
+          <section class="conservation" aria-labelledby="conservation-heading">
+            <h2 id="conservation-heading">Round-Up for Conservation</h2>
+            <div class="panel conservation-panel">
+              <div class="conservation-banner">Support Conservation</div>
+              <div class="conservation-content">
+                <p>Round your purchase up to the nearest dollar or choose a fixed conservation contribution.</p>
+                <fieldset id="contribution-options">
+                  <legend>Help by Donating</legend>
+                  <div class="contribution-choices">
+                    <label><input type="radio" name="contribution" value="round-up"> Round up to the nearest dollar</label>
+                    <label><input type="radio" name="contribution" value="1"> Donate $1</label>
+                    <label><input type="radio" name="contribution" value="5"> Donate $5</label>
+                    <label><input type="radio" name="contribution" value="10"> Donate $10</label>
+                    <label><input type="radio" name="contribution" value="none" checked> No, thanks</label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="cart-sidebar">
+          <section class="panel promo" aria-labelledby="promo-heading">
+            <h2 id="promo-heading">Promo Code</h2>
+            <p>No promo available for this Hot Deal.</p>
+          </section>
+          <section class="panel free-shipping" aria-labelledby="free-shipping-heading">
+            <h2 id="free-shipping-heading">Free Shipping</h2>
+            <p>You got it! Enjoy <span class="shipping-cost">FREE</span> shipping!</p>
+            <progress value="100" max="100" aria-label="Free shipping unlocked">100%</progress>
+          </section>
+          <section class="panel summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Order Summary</h2>
+            <div class="summary-costs">
+              <div class="summary-row"><span>Product subtotal</span><strong id="subtotal">$32.00</strong></div>
+              <div class="summary-row shipping-cost"><span data-fulfillment-label>Shipping</span><strong>FREE</strong></div>
+              <div class="summary-row" id="contribution-row" hidden><span>Conservation contribution</span><strong id="contribution-amount">$0.00</strong></div>
+            </div>
+            <div class="summary-row order-total"><strong>Total</strong><strong id="order-total">$32.00</strong></div>
+            <a class="button" href="/checkout.html">CHECKOUT</a>
+          </section>
+        </div>
+      </div>
+      <section class="panel empty-cart" id="empty-cart" hidden>
+        <p>Your cart is empty.</p>
+        <a class="button" href="./" id="browse-deal">Browse the deal</a>
+      </section>
+      <noscript><p>Enable JavaScript to use the cart.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>
