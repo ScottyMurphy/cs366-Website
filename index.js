@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const fs = require('node:fs');
+const https = require('node:https');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -86,6 +87,15 @@ app.post('/checkout-records', express.json({ limit: '4kb' }), (request, response
 app.use(express.static(publicDirectory));
 app.use(sendNotFound);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+// --- TLS wiring ---
+// Place localhost.key and localhost.crt in the same directory as this file
+// (or adjust the paths below), generated per the assignment's Let's Encrypt
+// "Certificates for localhost" instructions.
+const tlsOptions = {
+  key: fs.readFileSync(path.join(__dirname, 'localhost.key')),
+  cert: fs.readFileSync(path.join(__dirname, 'localhost.crt')),
+};
+
+https.createServer(tlsOptions, app).listen(PORT, () => {
+  console.log(`Server running on https://localhost:${PORT}`);
 });
